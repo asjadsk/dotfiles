@@ -1,0 +1,25 @@
+#!/bin/sh
+# Copy Homebrew's skhd to ~/.local/bin/skhd and run the skhd service from that copy.
+#
+# Why a copy: macOS keeps a stale Accessibility entry for the Homebrew path that
+# System Settings cannot replace, so the Homebrew skhd is refused even when switched on.
+#
+# Run it after `brew upgrade skhd` (or on a new Mac), then switch on
+# ~/.local/bin/skhd in System Settings > Privacy & Security > Accessibility.
+set -e
+
+BIN="$HOME/.local/bin/skhd"
+PLIST="$HOME/Library/LaunchAgents/com.koekeishiya.skhd.plist"
+
+mkdir -p "$HOME/.local/bin"
+cp "$(brew --prefix skhd)/bin/skhd" "$BIN"
+codesign --force --sign - "$BIN"
+
+# skhd writes its own service file the first time; point it at the copy
+[ -f "$PLIST" ] || skhd --install-service
+/usr/libexec/PlistBuddy -c "Set :ProgramArguments:0 $BIN" "$PLIST"
+launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$PLIST"
+
+echo "skhd now runs from $BIN."
+echo "Switch it on in System Settings > Privacy & Security > Accessibility (add it with + if missing)."

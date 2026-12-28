@@ -1,0 +1,10 @@
+{
+    "files.autoSave": "afterDelay",
+    "editor.minimap.enabled": false,
+    "idf.hasWalkthroughBeenShown": true,
+    "idf.eimExecutableArgs": [
+        "gui",
+        "--idf-features ide"
+    ],
+    "idf.gitPath": "/usr/bin/git"
+}

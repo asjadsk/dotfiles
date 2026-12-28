@@ -1,0 +1,16 @@
+# Name and email live in ~/.gitconfig.local (not in this repo).
+[include]
+	path = ~/.gitconfig.local
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+	excludesfile = ~/.gitignore_global
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[diff]
+	colorMoved = zebra
+[rerere]
+	enabled = true

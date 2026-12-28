@@ -1,0 +1,39 @@
+#!/usr/bin/env sh
+# yabai: tiling window manager. Keys live in ~/.skhdrc.
+
+yabai -m config layout                bsp
+yabai -m config window_placement      second_child
+yabai -m config auto_balance          off
+yabai -m config split_ratio           0.50
+
+# gaps
+yabai -m config top_padding           8
+yabai -m config bottom_padding        8
+yabai -m config left_padding          8
+yabai -m config right_padding         8
+yabai -m config window_gap            8
+
+# mouse: Option+drag moves, Option+right-drag resizes, drop on a window swaps
+yabai -m config mouse_modifier        alt
+yabai -m config mouse_action1         move
+yabai -m config mouse_action2         resize
+yabai -m config mouse_drop_action     swap
+
+# --- floating rules (manage=off = yabai leaves the window alone) ---
+
+# small system apps
+yabai -m rule --add app="^System Settings$" manage=off
+yabai -m rule --add app="^Calculator$"      manage=off
+yabai -m rule --add app="^Archive Utility$" manage=off
+yabai -m rule --add app="^Finder$" title="(Copy|Move|Info)" manage=off
+
+# Unity: Hub floats; in the editor only the main window tiles
+# (main title looks like "Project - Scene - Platform - Unity 6000.x")
+yabai -m rule --add app="^Unity Hub$" manage=off
+yabai -m rule --add app="^Unity$" title!="Unity [0-9]" manage=off
+
+# Blender: main window tiles, preferences/render windows float
+yabai -m rule --add app="^Blender$" title="^Blender (Preferences|Render)" manage=off
+
+# DaVinci Resolve manages its own full-screen layout
+yabai -m rule --add app="^DaVinci Resolve$" manage=off
