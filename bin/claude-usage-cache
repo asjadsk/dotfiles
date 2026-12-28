@@ -1,0 +1,22 @@
+#!/bin/zsh
+# Writes a one-line usage summary to ~/.cache/claude-usage.txt (used by WezTerm's status bar).
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:$PATH"
+f=~/.cache/claude-usage.txt
+rl=~/.cache/claude-ratelimits.json   # written by ~/.claude/statusline-usage.sh
+# real 5h-window usage % (same as /usage); 0% if the saved window has already reset
+pct=''
+if [[ -s $rl ]]; then
+  read p r <<< "$(jq -r '"\(.five_hour.used_percentage // "") \(.five_hour.resets_at // 0)"' $rl 2>/dev/null)"
+  if [[ -n $p ]]; then
+    if (( r > $(date +%s) )); then pct=$(printf '5h %.0f%% · ' "$p"); else pct='5h 0% · '; fi
+  fi
+fi
+today=$(ccusage daily --since "$(date +%Y%m%d)" --json --offline 2>/dev/null | jq -r '.totals.totalCost // 0')
+blk=$(ccusage blocks --active --json --offline 2>/dev/null | jq -r '.blocks[0] // empty | "\(.costUSD) \(.burnRate.costPerHour // 0) \(.projection.remainingMinutes // 0)"')
+if [[ -n $blk ]]; then
+  read c r m <<< "$blk"
+  printf 'block $%.2f · $%.2f/h · %dh%02dm left · today $%.2f' "$c" "$r" $((m/60)) $((m%60)) "$today" > "$f.tmp"
+else
+  printf 'no active block · today $%.2f' "$today" > "$f.tmp"
+fi
+mv "$f.tmp" "$f"

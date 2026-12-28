@@ -37,6 +37,9 @@ links() {
   link yabai/yabairc           ~/.yabairc
   link skhd/skhdrc             ~/.skhdrc
   link bin/skhd-refresh        ~/.local/bin/skhd-refresh
+  link bin/claude-usage-cache  ~/.local/bin/claude-usage-cache
+  link bin/claude-usage-live   ~/.local/bin/claude-usage-live
+  link claude/statusline-usage.sh ~/.claude/statusline-usage.sh
   local vsc="$HOME/Library/Application Support/Code/User"
   link vscode/keybindings.json "$vsc/keybindings.json"
   link vscode/settings.json    "$vsc/settings.json"

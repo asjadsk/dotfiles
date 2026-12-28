@@ -1,0 +1,18 @@
+#!/bin/zsh
+# Live Claude Code usage dashboard (refreshes every ${1:-15}s). Ctrl+C to quit.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+interval=${1:-15}
+while true; do
+  today=$(date +%Y%m%d)
+  out=$(
+    print -P "%F{magenta}%B  Claude usage%b%f  %F{8}$(date '+%H:%M:%S') · every ${interval}s · Ctrl+C to quit%f\n"
+    print -P "%F{blue}%B── Current 5h block ──%b%f"
+    ccusage blocks --active --offline --compact 2>/dev/null || echo "No active block"
+    print -P "\n%F{green}%B── Today ──%b%f"
+    ccusage daily --since "$today" --offline --compact 2>/dev/null
+    print -P "\n%F{yellow}%B── Last 7 days ──%b%f"
+    ccusage daily --since "$(date -v-6d +%Y%m%d)" --offline --compact 2>/dev/null | tail -4
+  )
+  clear; print -r -- "$out"
+  sleep "$interval"
+done
