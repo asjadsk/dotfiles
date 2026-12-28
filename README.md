@@ -12,7 +12,7 @@ The real files live in `~/dotfiles`. `install.sh` links them into the places app
 3. [Terminal: WezTerm](#4-terminal-wezterm) · [herdr](#5-sessions-herdr)
 4. [Shell: zsh](#6-shell-zsh) · [Git shortcuts](#7-git-shortcuts)
 5. [Neovim](#8-neovim) · [VS Code](#9-vs-code)
-6. [Claude usage bar](#10-claude-usage-in-the-status-bar) · [Command-line tools](#11-command-line-tools)
+6. [Working with Claude Code](#working-with-claude-code-copy-paste-screenshots) · [Claude usage bar](#10-claude-usage-in-the-status-bar) · [Command-line tools](#11-command-line-tools)
 7. [Maintenance and fixes](#12-maintenance-and-fixes) · [Where every file goes](#13-where-every-file-goes)
 
 The keys use these symbols: ⌘ Cmd · ⌥ Option · ⌃ Ctrl · ⇧ Shift. "Ctrl+a then x" means press Ctrl+a,
@@ -64,6 +64,18 @@ Want only the links (e.g. after adding a new file)? `./install.sh links`
 > Keep secrets in a file outside the repo (e.g. `~/.secrets`) and `source` it.
 
 ---
+
+## Working with Claude Code (copy, paste, screenshots)
+
+| I want to | Do |
+|---|---|
+| Copy Claude's last answer | type `/copy` (a picker lets you take one code block; `/copy 2` = the answer before) |
+| Copy a few words / one line | hold **Shift** and drag, then ⌘C (Shift skips herdr's and Claude's mouse capture) |
+| Copy from a long answer | herdr: **Ctrl+b then e** opens the pane in Neovim → select with `v`, copy with `y` |
+| Paste text | ⌘V. Long text shows as `[Pasted text #1 +40 lines]`: it **is** pasted, just folded |
+| Paste a screenshot | **⌃⌘⇧4** (screenshot to clipboard), then **Ctrl+V** in Claude (not ⌘V: a terminal can only paste text) |
+| Paste an image file | drag it into the terminal, or type its path |
+| Write a long prompt | **Ctrl+G** opens it in Neovim; save and quit (`Space w`, `Space q`) to send it back |
 
 ## 3. Windows: yabai + skhd
 
