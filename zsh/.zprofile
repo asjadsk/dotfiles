@@ -12,3 +12,7 @@ path=(
   $path
 )
 export PATH
+
+# Editor for git, Claude Code (Ctrl+G) and herdr (Ctrl+b e). Set here, not in .zshrc,
+# so apps started by a login shell (WezTerm runs `zsh -lc herdr`) get it too.
+export EDITOR=nvim VISUAL=nvim

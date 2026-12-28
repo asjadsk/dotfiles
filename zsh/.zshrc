@@ -10,8 +10,6 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting)   # syntax-highlightin
 source "$ZSH/oh-my-zsh.sh"
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
-export EDITOR=nvim VISUAL=nvim
-
 # fzf: Ctrl+R history, Ctrl+T insert a file path, Option+C jump into a folder.
 # fd does the listing: fast, includes dotfiles, skips .git and anything in .gitignore.
 source <(fzf --zsh)
