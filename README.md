@@ -271,6 +271,7 @@ The % only updates while a Claude Code session is open.
 | `zsh/.zshrc`, `.zprofile`, `.p10k.zsh` | `~/` |
 | `git/.gitconfig`, `.gitignore_global` | `~/` (identity: `~/.gitconfig.local`, not in repo) |
 | `nvim/` | `~/.config/nvim` |
+| `vim/.vimrc` | `~/` (plain vim: `y` copies to the clipboard) |
 | `wezterm/wezterm.lua`, `CHEATSHEET.md` | `~/.config/wezterm/` |
 | `herdr/config.toml` | `~/.config/herdr/` |
 | `yabai/yabairc`, `skhd/skhdrc` | `~/.yabairc`, `~/.skhdrc` |

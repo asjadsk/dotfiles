@@ -31,6 +31,7 @@ links() {
   link git/.gitconfig          ~/.gitconfig
   link git/.gitignore_global   ~/.gitignore_global
   link nvim                    ~/.config/nvim
+  link vim/.vimrc              ~/.vimrc
   link wezterm/wezterm.lua     ~/.config/wezterm/wezterm.lua
   link wezterm/CHEATSHEET.md   ~/.config/wezterm/CHEATSHEET.md
   link herdr/config.toml       ~/.config/herdr/config.toml

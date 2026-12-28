@@ -24,7 +24,7 @@ au("FileChangedShellPost", {
 })
 
 -- Flash the text you just yanked
-au("TextYankPost", { callback = function() vim.hl.on_yank({ timeout = 150 }) end })
+au("TextYankPost", { callback = function() vim.hl.hl_op({ timeout = 150 }) end })
 
 -- Reopen files where you left off
 au("BufReadPost", {
