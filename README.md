@@ -229,7 +229,7 @@ The % only updates while a Claude Code session is open.
 
 | Tool | What it is | Try |
 |---|---|---|
-| `gh` | **GitHub CLI**: GitHub from the terminal | `gh repo create`, `gh pr create`, `gh pr list`, `gh pr checkout 12`, `gh issue list`, `gh browse` (opens repo in browser), `gh run watch` (CI) |
+| `gh` | **GitHub CLI**: GitHub from the terminal | anywhere: `gh repo list`, `gh repo create`, `gh repo clone user/name`. Inside a repo folder: `gh browse` (open in browser), `gh pr create`, `gh pr list`, `gh issue list`. Outside one, name it: `gh browse -R asjadsk/dotfiles`. `gh run watch` only if the repo has GitHub Actions (CI) |
 | `lazygit` | visual git in the terminal | `lazygit`; `?` shows keys |
 | `fzf` | fuzzy finder | Ctrl+R / Ctrl+T / ⌥C, or `anything \| fzf` |
 | `fd` | fast `find` | `fd login` (names), `fd -e lua` (by extension) |
